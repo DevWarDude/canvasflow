@@ -60,17 +60,24 @@ export function ComponentPreview({ component }: ComponentPreviewProps) {
         </p>
       );
 
-    // BUTTON
+  // BUTTON
 
-    case "button":
-      return (
+  case "button":
+    return (
+      <div
+        className="w-full"
+        style={{
+          textAlign: component.styles.textAlign ?? "left",
+        }}
+      >
         <span
           style={component.styles}
           className="inline-block max-w-full whitespace-normal [overflow-wrap:anywhere]"
         >
           {component.props.label}
         </span>
-      );
+      </div>
+    );
 
     // IMAGE PLACEHOLDER
 

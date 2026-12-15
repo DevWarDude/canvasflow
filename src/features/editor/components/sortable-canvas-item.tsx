@@ -60,7 +60,7 @@ export function SortableCanvasItem({
             onSelect();
           }
         }}
-        className={`cursor-pointer rounded-md p-3 text-gray-900 outline-none transition-all ${
+        className={`flow-root min-w-0 cursor-pointer rounded-md text-gray-900 outline-none transition-colors ${
           isSelected
             ? "ring-2 ring-indigo-500"
             : "hover:ring-1 hover:ring-indigo-300 focus-visible:ring-2 focus-visible:ring-indigo-500"

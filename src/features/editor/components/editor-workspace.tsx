@@ -82,7 +82,7 @@ export function EditorWorkspace() {
 
   return (
     <main className="flex min-w-0 flex-1 flex-col bg-canvas-workspace">
-      {/* 
+      {/*
           WORKSPACE HEADER
        */}
 
@@ -102,7 +102,7 @@ export function EditorWorkspace() {
         {/* Right: Viewport + Preview Controls */}
 
         <div className="flex min-w-0 items-center gap-3 overflow-x-auto">
-          {/* 
+          {/*
               VIEWPORT SWITCHER
            */}
 
@@ -138,7 +138,7 @@ export function EditorWorkspace() {
             })}
           </div>
 
-          {/* 
+          {/*
               PREVIEW TOGGLE
            */}
 
@@ -167,12 +167,12 @@ export function EditorWorkspace() {
         </div>
       </div>
 
-      {/* 
+      {/*
           WORKSPACE CONTENT
        */}
 
       <div className="min-h-0 flex-1 overflow-auto p-8">
-        {/* 
+        {/*
             WEBSITE CANVAS
          */}
 
@@ -190,7 +190,7 @@ export function EditorWorkspace() {
               : "border-gray-200"
           }`}
         >
-          {/* 
+          {/*
               CANVAS DROP INDICATOR
            */}
 
@@ -198,23 +198,23 @@ export function EditorWorkspace() {
             <div className="pointer-events-none absolute inset-2 z-10 rounded-lg border-2 border-dashed border-indigo-500 bg-indigo-500/5" />
           )}
 
-          {/* 
+          {/*
               PREVIEW MODE
            */}
 
           {isPreview ? (
-            <div className="space-y-5 p-8 @max-[480px]/canvas:space-y-3 @max-[480px]/canvas:p-4">
-              {components.map((component) => (
-                <div
-                  key={component.id}
-                  className="min-w-0 [overflow-wrap:anywhere] [&_img]:h-auto [&_img]:max-w-full [&_video]:max-w-full [&_iframe]:max-w-full"
-                >
-                  <ComponentPreview component={component} />
-                </div>
-              ))}
-            </div>
+           <div className="flex flex-col gap-3 p-8 @max-[480px]/canvas:p-4">
+            {components.map((component) => (
+              <div
+                key={component.id}
+                className="flow-root min-w-0 [overflow-wrap:anywhere] [&_img]:h-auto [&_img]:max-w-full [&_video]:max-w-full [&_iframe]:max-w-full"
+              >
+                <ComponentPreview component={component} />
+              </div>
+            ))}
+          </div>
           ) : components.length === 0 ? (
-            /* 
+            /*
                 EMPTY CANVAS STATE
              */
 
@@ -232,11 +232,10 @@ export function EditorWorkspace() {
               </p>
             </div>
           ) : (
-            /* 
+            /*
                 EDIT MODE
              */
-
-            <div className="flex flex-col p-8 @max-[480px]/canvas:p-4">
+           <div className="flex flex-col px-8 py-5 @max-[480px]/canvas:px-4 @max-[480px]/canvas:py-1">
               {/* Insert before the first component */}
 
               <CanvasInsertionSlot index={0} />

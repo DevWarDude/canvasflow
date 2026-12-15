@@ -201,8 +201,18 @@ async function renderComponent(component: EditorComponent): Promise<string> {
         </p>
       `;
 
-    case "button":
-      return `
+  case "button": {
+    const alignment =
+      component.styles.textAlign === "center" ||
+      component.styles.textAlign === "right"
+        ? component.styles.textAlign
+        : "left";
+
+    return `
+      <div
+        class="cf-button-wrapper"
+        style="text-align:${alignment}"
+      >
         <button
           type="button"
           class="cf-button"
@@ -210,7 +220,9 @@ async function renderComponent(component: EditorComponent): Promise<string> {
         >
           ${escapeHtml(component.props.label)}
         </button>
-      `;
+      </div>
+    `;
+  }
 
     case "image": {
       const imageSource = await resolveImageSource(component.props.src);
@@ -268,6 +280,9 @@ const BASE_CSS = `
   }
 
   .cf-page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
@@ -276,13 +291,14 @@ const BASE_CSS = `
   }
 
   .cf-block {
+    display: flow-root;
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
 
   .cf-block + .cf-block {
-    margin-top: 20px;
+    margin-top: 12px;
   }
 
   .cf-heading {
@@ -297,11 +313,16 @@ const BASE_CSS = `
     overflow-wrap: anywhere;
   }
 
+  .cf-button-wrapper {
+    width: 100%;
+  }
+
   .cf-button {
     display: inline-block;
     max-width: 100%;
     border: 0;
     font: inherit;
+    text-align: inherit;
     white-space: normal;
     overflow-wrap: anywhere;
     cursor: default;

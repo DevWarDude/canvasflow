@@ -6,6 +6,8 @@ import { useEditorStore } from "../store/editor-store-provider";
 import { ImagePropertiesPanel } from "./image-properties-panel";
 
 import type { EditorComponent } from "../types/editor-document";
+import { NumberPropertyInput } from "./number-property-input";
+
 
 // Return editable text for supported components.
 function getComponentText(component: EditorComponent): string | null {
@@ -57,7 +59,8 @@ export function PropertiesPanel() {
 
   const supportsAlignment =
     selectedComponent?.type === "heading" ||
-    selectedComponent?.type === "paragraph";
+    selectedComponent?.type === "paragraph" ||
+    selectedComponent?.type === "button";
 
   return (
     <aside className="w-72 shrink-0 overflow-y-auto border-l border-canvas-editor-border bg-canvas-editor-panel">
@@ -171,6 +174,36 @@ export function PropertiesPanel() {
                 />
               </div>
 
+              {/* Font Weight */}
+              <div className="space-y-2">
+                <label
+                  htmlFor="component-font-weight"
+                  className="block text-xs text-gray-300"
+                >
+                  Font Weight
+                </label>
+
+                <select
+                  id="component-font-weight"
+                  value={selectedComponent.styles.fontWeight ?? ""}
+                  onChange={(event) =>
+                    updateComponentStyle(selectedComponent.id, {
+                      fontWeight: Number(event.target.value),
+                    })
+                  }
+                  className="h-10 w-full rounded-lg border border-canvas-editor-border bg-[#25252d] px-3 text-sm text-white outline-none focus:border-indigo-500"
+                >
+                  <option value="" disabled>Default</option>
+                  <option value={300}>Light</option>
+                  <option value={400}>Regular</option>
+                  <option value={500}>Medium</option>
+                  <option value={600}>Semibold</option>
+                  <option value={700}>Bold</option>
+                  <option value={800}>Extra Bold</option>
+                  <option value={900}>Black</option>
+                </select>
+              </div>
+
               {/* Text Color */}
               <div className="space-y-2">
                 <label
@@ -211,7 +244,9 @@ export function PropertiesPanel() {
                     htmlFor="component-text-align"
                     className="block text-xs text-gray-300"
                   >
-                    Text Alignment
+                   {selectedComponent.type === "button"
+                    ? "Button Alignment"
+                    : "Text Alignment"}
                   </label>
 
                   <select
@@ -233,6 +268,39 @@ export function PropertiesPanel() {
               )}
             </section>
           )}
+
+          {/* Spacing */}
+          <section className="space-y-4 border-t border-canvas-editor-border pt-5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+              Spacing
+            </h4>
+
+            <NumberPropertyInput
+              id="component-margin-top"
+              label="Margin Top (px)"
+              value={selectedComponent.styles.marginTop ?? 0}
+              onChange={(marginTop) =>
+                updateComponentStyle(selectedComponent.id, {
+                  marginTop,
+                })
+              }
+            />
+
+            {selectedComponent.type !== "image" && (
+              <NumberPropertyInput
+                id="component-padding"
+                label="Padding (px)"
+                value={selectedComponent.styles.padding ?? 0}
+                max={100}
+                onChange={(padding) =>
+                  updateComponentStyle(selectedComponent.id, {
+                    padding,
+                  })
+                }
+              />
+            )}
+          </section>
+
 
           {/* Background Color */}
           {supportsBackground && (
@@ -262,6 +330,81 @@ export function PropertiesPanel() {
                 }
                 className="h-10 w-12 cursor-pointer rounded border border-canvas-editor-border bg-transparent"
               />
+            </section>
+          )}
+
+          <NumberPropertyInput
+            id="component-border-radius"
+            label="Border Radius (px)"
+            value={selectedComponent.styles.borderRadius ?? 0}
+            max={100}
+            onChange={(borderRadius) =>
+              updateComponentStyle(selectedComponent.id, {
+                borderRadius,
+              })
+            }
+          />
+
+          {(selectedComponent.type === "button" ||
+            selectedComponent.type === "section") && (
+            <section className="space-y-4 border-t border-canvas-editor-border pt-5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                Dimensions
+              </h4>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="component-width"
+                  className="block text-xs text-gray-300"
+                >
+                  Width
+                </label>
+
+                <select
+                  id="component-width"
+                  value={selectedComponent.styles.width ?? "auto"}
+                  onChange={(event) =>
+                    updateComponentStyle(selectedComponent.id, {
+                      width: event.target.value,
+                    })
+                  }
+                  className="h-10 w-full rounded-lg border border-canvas-editor-border bg-[#25252d] px-3 text-sm text-white outline-none focus:border-indigo-500"
+                >
+                  <option value="auto">Auto</option>
+                  <option value="25%">25%</option>
+                  <option value="50%">50%</option>
+                  <option value="75%">75%</option>
+                  <option value="100%">Full Width</option>
+                </select>
+              </div>
+
+              {selectedComponent.type === "section" && (
+                <div className="space-y-2">
+                  <label
+                    htmlFor="component-height"
+                    className="block text-xs text-gray-300"
+                  >
+                    Height
+                  </label>
+
+                  <select
+                    id="component-height"
+                    value={selectedComponent.styles.height ?? "auto"}
+                    onChange={(event) =>
+                      updateComponentStyle(selectedComponent.id, {
+                        height: event.target.value,
+                      })
+                    }
+                    className="h-10 w-full rounded-lg border border-canvas-editor-border bg-[#25252d] px-3 text-sm text-white outline-none focus:border-indigo-500"
+                  >
+                    <option value="auto">Auto</option>
+                    <option value="100px">100px</option>
+                    <option value="200px">200px</option>
+                    <option value="300px">300px</option>
+                    <option value="400px">400px</option>
+                  </select>
+                </div>
+              )}
             </section>
           )}
 
